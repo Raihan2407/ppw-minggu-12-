@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .box {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            font-size: 0.87em;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 0.93em;
+            outline: none;
+            margin-bottom: 14px;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .btn-op {
+            padding: 10px;
+            background: #f7fafc;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-op:hover,
+        .btn-op.aktif {
+            background: #1a1a2e;
+            color: white;
+            border-color: #1a1a2e;
+        }
+
+        #hasil-kalkulasi {
+            margin-top: 10px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #f7fafc;
+            border: 1.5px solid #e2e8f0;
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1a1a2e;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>&#129518; Kalkulator</h2>
+
+        <label>Angka Pertama</label>
+        <input type="number" id="angka1" placeholder="Contoh: 10">
+
+        <label>Angka Kedua</label>
+        <input type="number" id="angka2" placeholder="Contoh: 5">
+
+        <label>Pilih Operasi</label>
+        <div class="btn-grid">
+            <button class="btn-op" onclick="hitung('+')" id="btn-tambah">+ Penjumlahan</button>
+            <button class="btn-op" onclick="hitung('-')" id="btn-kurang">− Pengurangan</button>
+            <button class="btn-op" onclick="hitung('*')" id="btn-kali">× Perkalian</button>
+            <button class="btn-op" onclick="hitung('/')" id="btn-bagi">÷ Pembagian</button>
+        </div>
+
+        <div id="hasil-kalkulasi"></div>
+    </div>
+
+    <script>
+        function hitung(operator) {
+            // let: nilai berubah sesuai input
+            let a = parseFloat(document.getElementById('angka1').value);
+            let b = parseFloat(document.getElementById('angka2').value);
+
+            // const: elemen hasil tidak perlu diganti referensinya
+            const hasilDiv = document.getElementById('hasil-kalkulasi');
+
+            if (isNaN(a) || isNaN(b)) {
+                hasilDiv.style.display = 'block';
+                hasilDiv.innerText = 'Masukkan kedua angka terlebih dahulu!';
+                return;
+            }
+
+            // var: variabel hasil perhitungan
+            var hasil;
+            var simbol;
+
+            if (operator === '+') { hasil = a + b; simbol = '+'; }
+            else if (operator === '-') { hasil = a - b; simbol = '−'; }
+            else if (operator === '*') { hasil = a * b; simbol = '×'; }
+            else if (operator === '/') {
+                if (b === 0) {
+                    hasilDiv.style.display = 'block';
+                    hasilDiv.innerText = 'Tidak bisa membagi dengan nol!';
+                    return;
+                }
+                hasil = a / b; simbol = '÷';
+            }
+
+            hasilDiv.style.display = 'block';
+            hasilDiv.innerHTML = a + ' ' + simbol + ' ' + b +
+                ' = <span style="color:#1a1a2e">' + hasil + '</span>';
+        }
+    </script>
+</body>
+
+</html>

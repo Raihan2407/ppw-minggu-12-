@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganjil atau Genap</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .box {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #1a1a2e;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            font-size: 0.87em;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 13px;
+            border: 1.5px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 0.95em;
+            outline: none;
+            margin-bottom: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 11px;
+            background: #1a1a2e;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2d3a6e;
+        }
+
+        #hasil {
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            text-align: center;
+            display: none;
+        }
+
+        .genap {
+            background: #f0fff4;
+            color: #276749;
+            border: 1px solid #9ae6b4;
+        }
+
+        .ganjil {
+            background: #fff5f5;
+            color: #c53030;
+            border: 1px solid #fc8181;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h2>&#128290; Ganjil atau Genap?</h2>
+        <label for="angka">Masukkan Angka:</label>
+        <input type="number" id="angka" placeholder="Contoh: 7">
+        <button type="button" onclick="cekAngka()">Cek Sekarang</button>
+        <div id="hasil"></div>
+    </div>
+
+    <script>
+        function cekAngka() {
+            // const: nilai pembagi tidak akan berubah
+            const PEMBAGI = 2;
+
+            // let: nilai bisa berubah sesuai input
+            let angka = parseInt(document.getElementById('angka').value);
+
+            // var: deklarasi gaya lama
+            var hasilDiv = document.getElementById('hasil');
+
+            if (isNaN(angka)) {
+                hasilDiv.style.display = 'block';
+                hasilDiv.className = 'ganjil';
+                hasilDiv.innerText = 'Masukkan angka yang valid!';
+                return;
+            }
+
+            hasilDiv.style.display = 'block';
+
+            if (angka % PEMBAGI === 0) {
+                hasilDiv.className = 'genap';
+                hasilDiv.innerHTML = '&#9989; Angka <strong>' + angka +
+                    '</strong> adalah <strong>GENAP</strong>';
+            } else {
+                hasilDiv.className = 'ganjil';
+                hasilDiv.innerHTML = '&#10060; Angka <strong>' + angka +
+                    '</strong> adalah <strong>GANJIL</strong>';
+            }
+        }
+    </script>
+</body>
+
+</html>
