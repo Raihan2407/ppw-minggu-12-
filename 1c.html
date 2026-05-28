@@ -32,7 +32,14 @@
         .instruksi {
             color: #718096;
             font-size: 0.9em;
-            margin-bottom: 24px;
+            margin-bottom: 6px;
+        }
+
+        .angka-range {
+            color: #1a1a2e;
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 22px;
         }
 
         input {
@@ -46,6 +53,10 @@
             margin-bottom: 14px;
         }
 
+        input:focus {
+            border-color: #1a1a2e;
+        }
+
         .btn-tebak {
             width: 100%;
             padding: 11px;
@@ -56,6 +67,7 @@
             font-size: 0.95em;
             cursor: pointer;
             margin-bottom: 10px;
+            transition: background 0.2s;
         }
 
         .btn-tebak:hover {
@@ -71,6 +83,12 @@
             border-radius: 8px;
             font-size: 0.9em;
             cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-reset:hover {
+            border-color: #1a1a2e;
+            color: #1a1a2e;
         }
 
         #pesan {
@@ -79,6 +97,7 @@
             border-radius: 8px;
             font-weight: 600;
             display: none;
+            line-height: 1.5;
         }
 
         .benar {
@@ -99,8 +118,8 @@
             border: 1px solid #fbd38d;
         }
 
-        #skor {
-            margin-top: 14px;
+        #info-percobaan {
+            margin-top: 12px;
             font-size: 0.88em;
             color: #718096;
         }
@@ -110,68 +129,108 @@
 <body>
     <div class="box">
         <h2>&#127919; Tebak Angka!</h2>
-        <p class="instruksi">Tebak angka antara <strong>1</strong> sampai <strong>10</strong></p>
+        <p class="instruksi">Tebak angka antara</p>
+        <p class="angka-range">1 &mdash; 10</p>
 
         <input type="number" id="tebakan" placeholder="Masukkan tebakan..." min="1" max="10">
-        <button class="btn-tebak" type="button" onclick="cekTebakan()">Tebak!</button>
-        <button class="btn-reset" type="button" onclick="resetGame()">&#8635; Main Lagi</button>
+        <button class="btn-tebak" type="button" onclick="cekTebakan()">
+            &#127919; Tebak!
+        </button>
+        <button class="btn-reset" type="button" onclick="resetGame()">
+            &#8635; Main Lagi
+        </button>
 
         <div id="pesan"></div>
-        <div id="skor"></div>
+        <div id="info-percobaan"></div>
     </div>
 
     <script>
-        // const: angka rahasia dibangkitkan sekali dan tidak berubah dalam satu sesi
-        const ANGKA_RAHASIA = Math.floor(Math.random() * 10) + 1;
+        // const: batas minimum dan maksimum tidak berubah
+        const BATAS_MIN = 1;
+        const BATAS_MAX = 10;
 
-        // let: percobaan bisa berubah setiap tebakan
+        // let: angka rahasia dan percobaan bisa diperbarui saat reset
+        let angkaRahasia = bangkitkanAngka();
         let jumlahPercobaan = 0;
         let sudahBenar = false;
 
+        // Fungsi membangkitkan angka acak menggunakan var
+        function bangkitkanAngka() {
+            var angkaBaru = Math.floor(Math.random() * BATAS_MAX) + BATAS_MIN;
+            return angkaBaru;
+        }
+
         function cekTebakan() {
-            if (sudahBenar) return;
+            // Jika sudah benar, tidak bisa tebak lagi
+            if (sudahBenar) {
+                tampilkanPesan('benar',
+                    '&#9989; Kamu sudah menebak dengan benar! Klik Main Lagi.');
+                return;
+            }
 
-            // var: tebakan pengguna
-            var tebakan = parseInt(document.getElementById('tebakan').value);
-            var pesanDiv = document.getElementById('pesan');
-            var skorDiv = document.getElementById('skor');
+            // var: tebakan pengguna dari input
+            var inputTebakan = document.getElementById('tebakan').value;
+            var tebakan = parseInt(inputTebakan);
+            var infoDiv = document.getElementById('info-percobaan');
 
-            if (isNaN(tebakan) || tebakan < 1 || tebakan > 10) {
-                pesanDiv.style.display = 'block';
-                pesanDiv.className = 'salah';
-                pesanDiv.innerText = 'Masukkan angka antara 1 sampai 10!';
+            // Validasi input
+            if (isNaN(tebakan) || tebakan < BATAS_MIN || tebakan > BATAS_MAX) {
+                tampilkanPesan('salah',
+                    '&#10060; Masukkan angka antara ' +
+                    BATAS_MIN + ' sampai ' + BATAS_MAX + '!');
                 return;
             }
 
             jumlahPercobaan++;
 
-            if (tebakan === ANGKA_RAHASIA) {
-                pesanDiv.style.display = 'block';
-                pesanDiv.className = 'benar';
-                pesanDiv.innerHTML = '&#9989; Benar! Angkanya adalah <strong>' +
-                    ANGKA_RAHASIA + '</strong>';
-                skorDiv.innerText = 'Berhasil dalam ' + jumlahPercobaan + ' percobaan!';
+            if (tebakan === angkaRahasia) {
+                // Tebakan benar
+                tampilkanPesan('benar',
+                    '&#9989; Selamat! Angkanya adalah <strong>' +
+                    angkaRahasia + '</strong>. Kamu berhasil!');
+                infoDiv.innerText = 'Berhasil dalam ' + jumlahPercobaan +
+                    ' percobaan.';
                 sudahBenar = true;
 
-            } else if (tebakan < ANGKA_RAHASIA) {
-                pesanDiv.style.display = 'block';
-                pesanDiv.className = 'petunjuk';
-                pesanDiv.innerHTML = '&#128200; Terlalu kecil! Coba angka yang lebih besar.';
-                skorDiv.innerText = 'Percobaan ke-' + jumlahPercobaan;
+            } else if (tebakan < angkaRahasia) {
+                // Tebakan terlalu kecil
+                tampilkanPesan('petunjuk',
+                    '&#128200; Terlalu kecil! Coba angka yang lebih besar.');
+                infoDiv.innerText = 'Percobaan ke-' + jumlahPercobaan;
 
             } else {
-                pesanDiv.style.display = 'block';
-                pesanDiv.className = 'petunjuk';
-                pesanDiv.innerHTML = '&#128201; Terlalu besar! Coba angka yang lebih kecil.';
-                skorDiv.innerText = 'Percobaan ke-' + jumlahPercobaan;
+                // Tebakan terlalu besar
+                tampilkanPesan('petunjuk',
+                    '&#128201; Terlalu besar! Coba angka yang lebih kecil.');
+                infoDiv.innerText = 'Percobaan ke-' + jumlahPercobaan;
             }
 
+            // Kosongkan input setelah tebak
             document.getElementById('tebakan').value = '';
         }
 
         function resetGame() {
-            // Muat ulang halaman untuk generate angka baru
-            location.reload();
+            // let: bangkitkan angka rahasia baru
+            angkaRahasia = bangkitkanAngka();
+            jumlahPercobaan = 0;
+            sudahBenar = false;
+
+            // Reset tampilan
+            var pesanDiv = document.getElementById('pesan');
+            var infoDiv = document.getElementById('info-percobaan');
+
+            pesanDiv.style.display = 'none';
+            pesanDiv.innerText = '';
+            infoDiv.innerText = '';
+
+            document.getElementById('tebakan').value = '';
+        }
+
+        function tampilkanPesan(tipe, teks) {
+            var pesanDiv = document.getElementById('pesan');
+            pesanDiv.style.display = 'block';
+            pesanDiv.className = tipe;
+            pesanDiv.innerHTML = teks;
         }
     </script>
 </body>
